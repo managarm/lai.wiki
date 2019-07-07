@@ -1,0 +1,64 @@
+# LAI Core API Documentation
+
+## Path resolution
+```cpp
+/* Resolve a path in the ACPI namespace.
+ * The path may be absolute or relative. Absolute paths start with a
+ * backslash (\). Relative paths may start with zero or more carets (^) to
+ * indicate that resolution should start at a parent of the context node.
+ * 
+ * Note that unlike in ASL, single segument paths are not special cases
+ * for lai_resolve_path(); in particular, parent scopes are not searched
+ * recursively for those paths. Use lai_resolve_search() if you want this
+ * behavior.
+ * 
+ * If ctx_handle is NULL, the path is resolved relative to the root node. */
+lai_nsnode_t *lai_resolve_path(lai_nsnode_t *ctx_handle, const char *path);
+
+/* Recursively search for a single segment name in all parent scopes. */
+lai_nsnode_t *lai_resolve_search(lai_nsnode_t *ctx_handle, const char *name);
+```
+
+## Manipulation of `lai_object_t`
+
+```cpp
+enum lai_object_type {
+    LAI_TYPE_NONE,
+    LAI_TYPE_INTEGER,
+    LAI_TYPE_STRING,
+    LAI_TYPE_BUFFER,
+    LAI_TYPE_PACKAGE,
+    LAI_TYPE_DEVICE,
+};
+
+/* Return the type of an AML object.
+ * Unlike the AML ObjectType() operator, this function does not transparently dereference
+ * object references (e.g. those returned by Index() or RefOf()). */
+enum lai_object_type lai_obj_get_type(lai_object_t *object);
+
+/* Convert an AML object to an integer. */
+void lai_obj_get_integer(lai_object_t *object, uint64_t **out);
+
+/* Convert an AML object to a namespace handle. */
+void lai_obj_get_handle(lai_object_t *object, lai_nsnode_t **out);
+```
+
+## AML Evaluation
+
+```cpp
+/* Evaluate an ACPI namespace node with a given handle. */
+void lai_eval_args(lai_object_t *result, lai_nsnode_t *handle, lai_state_t *state,
+                   int argc, lai_object_t *argv);
+
+/* Like lai_eval_args() but takes the arguments using varargs.
+ * Each argument must be given as a lai_object_t *. The list is terminated by NULL. */
+void lai_eval_largs(lai_object_t *result, lai_nsnode_t *handle, lai_state_t *state,
+                    ...);
+
+/* Like lai_eval_largs() but takes a va_list. */
+void lai_eval_vargs(lai_object_t *result, lai_nsnode_t *handle, lai_state_t *state,
+                    va_list vl);
+
+/* Equivalent to lai_eval_args(result, handle, state, 0, NULL). */
+void lai_eval(lai_object_t *result, lai_nsnode_t *handle, lai_state_t *state);
+```
