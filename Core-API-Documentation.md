@@ -9,15 +9,44 @@ Note that
 explicitly modifying members of those structs or manipulating them
 in any other way (e.g., through `memcpy`) is explicitly *not* supported.
 
-* `lai_nsnode_t` represents a node in the ACPI namespace. Users only
-  ever deal with pointers to this type. Most API functions except
-  ACPI namespace paths to be resolved to `lai_nsnode_t *` handles.
-* `lai_variable_t` represents a variable in AML; specifically, it stores
-  an AML object. Users need to use `lai_variable_t` to pass arguments to
-  control methods and to inspect their results.
-* `lai_state_t` encapsulates the AML interpreter state. Users do not
-  need to directly interact with it, but most core functions take a pointer
-  to this struct.
+### `lai_nsnode_t`
+
+Represents a node in the ACPI namespace. Users only
+ever deal with pointers to this type. Most API functions except
+ACPI namespace paths to be resolved to `lai_nsnode_t *` handles.
+
+### `lai_variable_t`
+
+Represents a variable in AML; specifically, it stores
+an AML object. Users need to use `lai_variable_t` to pass arguments to
+control methods and to inspect their results.
+
+### `lai_state_t`
+
+Encapsulates the AML interpreter state. Users do not
+need to directly interact with it, but most core functions take a pointer
+to this struct.
+
+```cpp
+/* Initializes an object of type lai_state_t. */
+void lai_init_state(lai_state_t *state);
+
+/* Destructs an object of type lai_state_t. */
+void lai_finalize_state(lai_state_t *state);
+
+/* __attribute__((cleanup)) magic to automatically call
+ * lai_finalize_state() at the end of the current scope. */
+#define LAI_CLEANUP_STATE /* [...] */
+```
+
+`LAI_CLEANUP_STATE` is the preferred way to ensure that a given `lai_state_t` object is
+destructed properly. This idiom renders it unnecessary to explicitly call `lai_finalize_state`.
+Usage example:
+```cpp
+LAI_CLEANUP_STATE lai_state_t state;
+lai_init_state(&state);
+/* [...] */
+```
 
 ## Path resolution
 ```cpp
