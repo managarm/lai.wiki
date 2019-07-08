@@ -2,11 +2,13 @@
 
 In the following, we give an overview over LAI's core data types.
 All of those types are opaque structs.
-Users need to employ API methods to manipulate those types. That includes
-calling the correct function to "destruct" the objects - failure to do
+
+**A Note on Opaque Structs.** Users are expected to employ API methods
+to manipulate opaque structs. That includes
+calling the correct functions to "destruct" the objects - failure to do
 so will lead to memory leaks.
 Note that
-explicitly modifying members of those structs or manipulating them
+explicitly modifying members of opaque structs or manipulating them
 in any other way (e.g., through `memcpy`) is explicitly *not* supported.
 
 ### `lai_nsnode_t`
@@ -48,7 +50,10 @@ lai_init_state(&state);
 /* [...] */
 ```
 
-## Path resolution
+## Path resolution and the ACPI namespace
+
+LAI provides various functions to resolve ACPI paths to `lai_nsnode_t *` handles:
+
 ```cpp
 /* Resolve a path in the ACPI namespace.
  * The path may be absolute or relative. Absolute paths start with a
@@ -67,7 +72,22 @@ lai_nsnode_t *lai_resolve_path(lai_nsnode_t *ctx_handle, const char *path);
 lai_nsnode_t *lai_resolve_search(lai_nsnode_t *ctx_handle, const char *name);
 ```
 
-## Manipulation of `lai_variable_t`
+To iterate over the entire ACPI namespace, LAI provides the following API:
+
+```cpp
+/* Helper struct that allows a single iteration over the entire
+ * ACPI namespace. */
+struct lai_ns_iterator; // Opaque struct.
+
+/* Expands to a designated initializer for struct lai_ns_iterator. */
+#define LAI_NS_ITERATOR_INIT /* [...] */
+
+/* Returns a handle to the next ACPI namespace node or NULL if all
+ * nodes have been returned already. */
+lai_nsnode_t *lai_ns_iterate(struct lai_ns_iterator *iterator);
+```
+
+## Manipulation of AML objects
 
 ```cpp
 enum lai_object_type {
