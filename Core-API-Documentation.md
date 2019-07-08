@@ -1,4 +1,23 @@
-# LAI Core API Documentation
+## LAI data types and concepts
+
+In the following, we give an overview over LAI's core data types.
+All of those types are opaque structs.
+Users need to employ API methods to manipulate those types. That includes
+calling the correct function to "destruct" the objects - failure to do
+so will lead to memory leaks.
+Note that
+explicitly modifying members of those structs or manipulating them
+in any other way (e.g., through `memcpy`) is explicitly *not* supported.
+
+* `lai_nsnode_t` represents a node in the ACPI namespace. Users only
+  ever deal with pointers to this type. Most API functions except
+  ACPI namespace paths to be resolved to `lai_nsnode_t *` handles.
+* `lai_object_t` represents a variable in AML; specifically, it stores
+  an AML object. Users need to use `lai_object_t` to pass arguments to
+  control methods and to inspect their results.
+* `lai_state_t` encapsulates the AML interpreter state. Users do not
+  need to directly interact with it, but most core functions take a pointer
+  to this struct.
 
 ## Path resolution
 ```cpp
