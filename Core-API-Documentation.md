@@ -12,8 +12,8 @@ in any other way (e.g., through `memcpy`) is explicitly *not* supported.
 * `lai_nsnode_t` represents a node in the ACPI namespace. Users only
   ever deal with pointers to this type. Most API functions except
   ACPI namespace paths to be resolved to `lai_nsnode_t *` handles.
-* `lai_object_t` represents a variable in AML; specifically, it stores
-  an AML object. Users need to use `lai_object_t` to pass arguments to
+* `lai_variable_t` represents a variable in AML; specifically, it stores
+  an AML object. Users need to use `lai_variable_t` to pass arguments to
   control methods and to inspect their results.
 * `lai_state_t` encapsulates the AML interpreter state. Users do not
   need to directly interact with it, but most core functions take a pointer
@@ -38,7 +38,7 @@ lai_nsnode_t *lai_resolve_path(lai_nsnode_t *ctx_handle, const char *path);
 lai_nsnode_t *lai_resolve_search(lai_nsnode_t *ctx_handle, const char *name);
 ```
 
-## Manipulation of `lai_object_t`
+## Manipulation of `lai_variable_t`
 
 ```cpp
 enum lai_object_type {
@@ -53,31 +53,31 @@ enum lai_object_type {
 /* Return the type of an AML object.
  * Unlike the AML ObjectType() operator, this function does not transparently dereference
  * object references (e.g. those returned by Index() or RefOf()). */
-enum lai_object_type lai_obj_get_type(lai_object_t *object);
+enum lai_object_type lai_obj_get_type(lai_variable_t *object);
 
 /* Convert an AML object to an integer. */
-void lai_obj_get_integer(lai_object_t *object, uint64_t **out);
+void lai_obj_get_integer(lai_variable_t *object, uint64_t **out);
 
 /* Convert an AML object to a namespace handle. */
-void lai_obj_get_handle(lai_object_t *object, lai_nsnode_t **out);
+void lai_obj_get_handle(lai_variable_t *object, lai_nsnode_t **out);
 ```
 
 ## AML Evaluation
 
 ```cpp
 /* Evaluate an ACPI namespace node with a given handle. */
-void lai_eval_args(lai_object_t *result, lai_nsnode_t *handle, lai_state_t *state,
-                   int argc, lai_object_t *argv);
+void lai_eval_args(lai_variable_t *result, lai_nsnode_t *handle, lai_state_t *state,
+                   int argc, lai_variable_t *argv);
 
 /* Like lai_eval_args() but takes the arguments using varargs.
- * Each argument must be given as a lai_object_t *. The list is terminated by NULL. */
-void lai_eval_largs(lai_object_t *result, lai_nsnode_t *handle, lai_state_t *state,
+ * Each argument must be given as a lai_variable_t *. The list is terminated by NULL. */
+void lai_eval_largs(lai_variable_t *result, lai_nsnode_t *handle, lai_state_t *state,
                     ...);
 
 /* Like lai_eval_largs() but takes a va_list. */
-void lai_eval_vargs(lai_object_t *result, lai_nsnode_t *handle, lai_state_t *state,
+void lai_eval_vargs(lai_variable_t *result, lai_nsnode_t *handle, lai_state_t *state,
                     va_list vl);
 
 /* Equivalent to lai_eval_args(result, handle, state, 0, NULL). */
-void lai_eval(lai_object_t *result, lai_nsnode_t *handle, lai_state_t *state);
+void lai_eval(lai_variable_t *result, lai_nsnode_t *handle, lai_state_t *state);
 ```
