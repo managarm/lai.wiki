@@ -134,6 +134,11 @@ lai_api_error_t lai_obj_get_pkg(lai_variable_t *object, size_t i, lai_variable_t
 
 /* Get a handle out of an AML variable. */
 lai_api_error_t lai_obj_get_handle(lai_variable_t *object, lai_nsnode_t **out);
+
+/* Make a clone (i.e., a deep copy) of an object.
+ * This function clones strings, buffers and packages.
+ * Packages are cloned recursively. */
+void lai_clone_object(lai_variable_t *clone, lai_variable_t *object);
 ```
 
 ## AML Evaluation
