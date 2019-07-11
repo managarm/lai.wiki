@@ -75,6 +75,16 @@ lai_nsnode_t *lai_resolve_search(lai_nsnode_t *ctx_handle, const char *name);
 To iterate over the entire ACPI namespace, LAI provides the following API:
 
 ```cpp
+/* Returns the root node of the ACPI namespace. */
+lai_nsnode_t *lai_ns_get_root();
+
+/* Returns the parent node of a given ACPI namespace node. */
+lai_nsnode_t *lai_ns_get_parent(lai_nsnode_t *node);
+
+/* Returns a child node of a given ACPI namespace node. */
+lai_nsnode_t *lai_ns_get_child(lai_nsnode_t *node,
+                                const char *name);
+
 /* Helper struct that allows a single iteration over the entire
  * ACPI namespace. */
 struct lai_ns_iterator; // Opaque struct.
