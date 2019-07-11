@@ -90,11 +90,23 @@ lai_nsnode_t *lai_ns_get_child(lai_nsnode_t *node,
 struct lai_ns_iterator; // Opaque struct.
 
 /* Expands to a designated initializer for struct lai_ns_iterator. */
-#define LAI_NS_ITERATOR_INIT /* [...] */
+#define LAI_NS_ITERATOR_INITIALIZER /* [...] */
 
 /* Returns a handle to the next ACPI namespace node or NULL if all
  * nodes have been returned already. */
 lai_nsnode_t *lai_ns_iterate(struct lai_ns_iterator *iterator);
+
+
+/* Helper struct that allows a single iteration over the all
+ * children of a namespace node. */
+struct lai_ns_child_iterator; // Opaque struct.
+
+/* Expands to a designated initializer for struct lai_ns_child_iterator. */
+#define LAI_NS_CHILD_ITERATOR_INITIALIZER(parent) /* [...] */
+
+/* Returns a handle to the next child node or NULL if all
+ * nodes have been returned already. */
+lai_nsnode_t *lai_ns_child_iterate(struct lai_ns_child_iterator *iterator);
 ```
 
 ## Manipulation of AML objects
