@@ -104,11 +104,14 @@ enum lai_object_type {
  * object references (e.g. those returned by Index() or RefOf()). */
 enum lai_object_type lai_obj_get_type(lai_variable_t *object);
 
-/* Convert an AML object to an integer. */
-void lai_obj_get_integer(lai_variable_t *object, uint64_t **out);
+/* Get an integer out of an AML variable. */
+lai_api_error_t lai_obj_get_integer(lai_variable_t *object, uint64_t **out);
 
-/* Convert an AML object to a namespace handle. */
-void lai_obj_get_handle(lai_variable_t *object, lai_nsnode_t **out);
+/* Get an element of an AML package. */
+lai_api_error_t lai_obj_get_pkg(lai_variable_t *object, size_t i, lai_variable_t *out);
+
+/* Get a handle out of an AML variable. */
+lai_api_error_t lai_obj_get_handle(lai_variable_t *object, lai_nsnode_t **out);
 ```
 
 ## AML Evaluation
