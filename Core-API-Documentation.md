@@ -23,6 +23,21 @@ Represents a variable in AML; specifically, it stores
 an AML object. Users need to use `lai_variable_t` to pass arguments to
 control methods and to inspect their results.
 
+```cpp
+/* Destructs an object of type lai_variable_t. */
+void lai_var_finalize(lai_variable_t *var);
+
+/* Assigns the value of an AML variable to another variable.
+ * LAI passes AML objects by pointer, hence the result of
+ * lai_var_assign() points to the same AML object as the source. */
+void lai_var_assign(lai_variable_t *dest, lai_variable_t *src);
+
+/* Moves the value of an AML variable to another variable.
+ * This operation is slightly cheaper than lai_var_assign(),
+ * but it resets the source to an empty variable. */
+void lai_var_move(lai_variable_t *dest, lai_variable_t *src);
+```
+
 ### `lai_state_t`
 
 Encapsulates the AML interpreter state. Users do not
