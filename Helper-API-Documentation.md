@@ -6,10 +6,11 @@ LAI provides a few helpers for PCI access
 
 /* Routes the PCI IRQ for the device at seg:bus:slot:function, and returns it in dest
  * Returns 0 on success and 1 on failure
- * This function is Deprecated in favour of lai_pci_route_pin, since this function only supports devices on the root bus */
+ * This function is deprecated in favour of lai_pci_route_pin, since this function does not take the pin number and that is required to route IRQs for devices behind bridges */
 int lai_pci_route(acpi_resource_t *dest, uint16_t seg, uint8_t bus, uint8_t slot, uint8_t function);
 
 /* Routes the PCI interrupt pin for the device at seg:bus:slot:function, and returns it in dest
+ * Only routes interrupts from the root bus
  * Returns a lai_api_error_t */
 lai_api_error_t lai_pci_route_pin(acpi_resource_t *dest, uint16_t seg, uint8_t bus, uint8_t slot, uint8_t function, uint8_t pin);
 
