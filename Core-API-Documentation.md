@@ -14,7 +14,7 @@ in any other way (e.g., through `memcpy`) is explicitly *not* supported.
 ### `lai_nsnode_t`
 
 Represents a node in the ACPI namespace. Users only
-ever deal with pointers to this type. Most API functions except
+ever deal with pointers to this type. Most API functions expect
 ACPI namespace paths to be resolved to `lai_nsnode_t *` handles.
 
 ### `lai_variable_t`
