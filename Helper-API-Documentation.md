@@ -65,3 +65,6 @@ int lai_evaluate_sta(lai_nsnode_t *node);
 /* Finally LAI exposes a function to call the _INI() function of all children of a parent node */
 void lai_init_children(lai_nsnode_t *parent);
 ```
+
+## Resource helpers
+See [Resource API Documentation](https://github.com/qword-os/lai/wiki/Resource-helper-API-Documentation)
