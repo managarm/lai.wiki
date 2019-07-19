@@ -15,6 +15,9 @@ enum lai_resource_type {
     LAI_RESOURCE_REGISTER,
 };
 
+// Initializes the lai_resource_view via a designated initializer
+#define LAI_RESOURCE_VIEW_INITIALIZER(crs_var) /*[...]*/
+
 /* Iterates to the next resource in the buffer */
 lai_api_error_t lai_resource_iterate(struct lai_resource_view *);
 
