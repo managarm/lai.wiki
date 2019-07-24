@@ -32,7 +32,7 @@ lai_api_error_t lai_resource_next_irq(struct lai_resource_view *iterator);
 ### Example code
 ```cpp
 struct lai_resource_view it = LAI_RESOURCE_VIEW_INITIALIZER(crs_node);
-enum lai_api_error_t e;
+lai_api_error_t e;
 while(!(e = lai_resource_iterate(&view))) {
     enum lai_resource_type type = lai_resource_get_type(&view);
     switch(type) {
