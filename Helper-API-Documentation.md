@@ -30,12 +30,12 @@ LAI provides some help with using the ACPI power management API, although this i
 
 /* Puts the system in another sleeping state (S0 - S5 as defined in the ACPI 6.3 Specification Paragraph 7.4.2), returns 0 on success and anything else on failure
  * Note: Currently lai_enter_sleep only supports S5(Soft off), LAI will still comply if you send it to a different state but it wont work as expected. */
-int lai_enter_sleep(uint8_t sleep_state);
+lai_api_error_t lai_enter_sleep(uint8_t sleep_state);
 
 /* Resets the system via the system independent ACPI reset function, this is equivalent to a cold reboot
  * Returns 1 on failure, ofcourse it shouldn't return at all on success
  * Requires knowing the ACPI revision via lai_set_acpi_revision(int revision); */
-int lai_acpi_reset();
+lai_api_error_t lai_acpi_reset();
 ```
 
 ## System Management
