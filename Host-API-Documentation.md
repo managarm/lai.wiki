@@ -1,7 +1,12 @@
 # Host API Documentation
 The following page describes what functions the host OS must implement in order to use LAI.
 
-## Logging
+## laihost functions
+
+These are functions that need to be implemented by the host OS, however all these functions are made weak so if they are not implemented and needed lai will gracefully call laihost_panic()
+
+These functions are in `<lai/host.h>`
+### Logging
 
 ```c
 /* Logs a message. level can either be LAI_DEBUG_LOG for debugging info,
@@ -12,7 +17,7 @@ void laihost_log(int level, const char *msg);
 __attribute__((noreturn)) void laihost_panic(const char *msg);
 ```
 
-## Memory management
+### Memory management
 
 ```c
 /* Self-explanatory */
@@ -25,7 +30,7 @@ void laihost_free(void *);
 void *laihost_map(size_t address, size_t count);
 ```
 
-## Table access
+### Table access
 
 ```c
 /* Returns the (virtual) address of the n-th table that has the given signature,
@@ -33,7 +38,7 @@ void *laihost_map(size_t address, size_t count);
 void *laihost_scan(char *sig, size_t index);
 ```
 
-## Port access
+### Port access
 
 ```c
 /* Write a byte/word/dword to the given I/O port. */
@@ -47,7 +52,7 @@ uint16_t laihost_inw(uint16_t port);
 uint32_t laihost_ind(uint16_t port);
 ```
 
-## PCI configuration space access
+### PCI configuration space access
 
 ```c
 /* Write a byte/word/dword to the given device's PCI configuration space
@@ -63,17 +68,27 @@ uint16_t laihost_pci_readw(uint16_t seg, uint8_t bus, uint8_t slot, uint8_t fun,
 uint32_t laihost_pci_readd(uint16_t seg, uint8_t bus, uint8_t slot, uint8_t fun, uint16_t offset);
 ```
 
-## Sleep
+### Sleep
 
 ```c
 /* Sleeps for the given amount of milliseconds. */
 void laihost_sleep(uint64_t ms);
 ```
 
-## Other
+### Other
 
 ```c
 /* Reports information about a variable.
    This function does not need to be implemented. */
 void laihost_handle_amldebug(lai_variable_t *var);
+```
+
+## Configuration functions
+
+Lai also has a few functions that need to be called by the host OS in order to give information about the system,
+these functions are in `<lai/core.h>`
+```cpp
+/* This function sets the ACPI revision of the system since this is not clear to lai since it does not have access to the RSDP */
+void lai_set_acpi_revision(int revision);
+
 ```
