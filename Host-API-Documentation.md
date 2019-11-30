@@ -29,8 +29,9 @@ void laihost_free(void *);
    a virtual address that can be used to access the memory. */
 void *laihost_map(size_t address, size_t count);
 
-/* Unmaps count bytes from the given virtual address */
-void laihost_unmap(size_t address, size_t count);
+/* Unmaps count bytes from the given virtual address.
+   LAI only calls this on memory that was previously mapped by laihost_map(). */
+void laihost_unmap(void *pointer, size_t count);
 ```
 
 ### Table access
