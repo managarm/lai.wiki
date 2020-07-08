@@ -87,6 +87,29 @@ void laihost_sleep(uint64_t ms);
 void laihost_handle_amldebug(lai_variable_t *var);
 ```
 
+### Synchronization
+
+Synchronization functions are only needed if LAI is invoked from multiple threads.
+LAI's synchronization primitives resemble [futexes](https://en.wikipedia.org/wiki/Futex).
+
+```c
+/* Blocks the current thread.
+   The host ensures that calls to laihost_sync_wait() and laihost_sync_wake()
+   on the same lai_sync_state are totally ordered.
+   Before blocking, sync->val is compared against val. If these two values are non-equal, the function returns immediately.
+   Returns a non-zero value if the timeout was exhausted and zero otherwise. */
+int laihost_sync_wait(struct lai_sync_state *sync, unsigned int val, int64_t timeout);
+
+/* Unblocks a blocked thread.
+   The host ensures that calls to laihost_sync_wait() and laihost_sync_wake()
+   on the same lai_sync_state are totally ordered. */
+void laihost_sync_wake(struct lai_sync_state *sync);
+```
+
+LAI makes two variables - namely `sync->s` and `sync->p` - freely available to the host implementation.
+As an implementation strategy, hosts can use `sync->s` to implement a (spin)lock and `sync->p` to point
+to a data structure that manages waiting threads. 
+
 ## Configuration functions
 
 Lai also has a few functions that need to be called by the host OS in order to give information about the system,
