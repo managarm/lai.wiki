@@ -1,7 +1,7 @@
 # EC Driver
 The EC (Embedded Controller) is a device that might be accessed by AML code, and is used commonly by laptops. It controls HW events and in some cases power management. LAI provides an optional driver for this in `drivers/ec.c`, however that is not all that is needed to initialize it, here is some example code to initialize all ECs.
 
-This code includes `<lai/core.h>`, `<acpispec/tables.h>', and `<lai/drivers/ec.h>`
+This code includes `<lai/core.h>`, `<acpispec/tables.h>`, and `<lai/drivers/ec.h>`
 ```cpp
 LAI_CLEANUP_STATE lai_state_t state;
 lai_init_state(&state);
