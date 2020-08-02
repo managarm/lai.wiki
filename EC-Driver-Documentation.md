@@ -28,6 +28,23 @@ while((node = lai_ns_iterate(&it))){
             }
         }
     }
+
+    lai_nsnode_t* reg = lai_resolve_path(node, "_REG");
+    if(reg) {
+        LAI_CLEANUP_VAR lai_variable_t address_space = LAI_VAR_INITIALIZER;
+        LAI_CLEANUP_VAR lai_variable_t enable = LAI_VAR_INITIALIZER;
+
+        address_space.type = LAI_INTEGER;
+        address_space.integer = 3; // EmbeddedControl
+
+        enable.type = LAI_INTEGER;
+        enable.integer = 1; // Enable
+
+        lai_api_error_t error = lai_eval_largs(NULL, reg, &state, &address_space, &enable, NULL);
+        if(error != LAI_ERROR_NONE) {
+            // Handle error
+        }
+    }
 }
 ```
 
