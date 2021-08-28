@@ -21,9 +21,9 @@ __attribute__((noreturn)) void laihost_panic(const char *msg);
 
 ```c
 /* Self-explanatory */
-void *laihost_malloc(size_t);
-void *laihost_realloc(void *, size_t);
-void laihost_free(void *);
+void *laihost_malloc(size_t size);
+void *laihost_realloc(void *oldptr, size_t newsize, size_t oldsize);
+void laihost_free(void *ptr, size_t size);
 
 /* Maps count bytes from the given physical address and returns
    a virtual address that can be used to access the memory. */
