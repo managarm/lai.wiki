@@ -72,7 +72,7 @@ uint16_t laihost_pci_readw(uint16_t seg, uint8_t bus, uint8_t slot, uint8_t fun,
 uint32_t laihost_pci_readd(uint16_t seg, uint8_t bus, uint8_t slot, uint8_t fun, uint16_t offset);
 ```
 
-### Sleep
+### Timing
 
 ```c
 /* Sleeps for the given amount of milliseconds. */
