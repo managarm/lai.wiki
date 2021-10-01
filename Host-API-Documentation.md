@@ -77,6 +77,9 @@ uint32_t laihost_pci_readd(uint16_t seg, uint8_t bus, uint8_t slot, uint8_t fun,
 ```c
 /* Sleeps for the given amount of milliseconds. */
 void laihost_sleep(uint64_t ms);
+
+/* Returns a monotonic count in 100ns increments */
+uint64_t laihost_timer(void);
 ```
 
 ### Other
