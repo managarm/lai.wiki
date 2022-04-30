@@ -88,6 +88,9 @@ uint64_t laihost_timer(void);
 /* Reports information about a variable.
    This function does not need to be implemented. */
 void laihost_handle_amldebug(lai_variable_t *var);
+
+// Global handler for Notify, this function does not need to be implemented
+void laihost_handle_global_notify(lai_nsnode_t *node, int code);
 ```
 
 ### Synchronization
