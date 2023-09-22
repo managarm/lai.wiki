@@ -168,7 +168,7 @@ enum lai_object_type {
 enum lai_object_type lai_obj_get_type(lai_variable_t *object);
 
 /* Get an integer out of an AML variable. */
-lai_api_error_t lai_obj_get_integer(lai_variable_t *object, uint64_t **out);
+lai_api_error_t lai_obj_get_integer(lai_variable_t *object, uint64_t *out);
 
 /* Get an element of an AML package. */
 lai_api_error_t lai_obj_get_pkg(lai_variable_t *object, size_t i, lai_variable_t *out);
